@@ -16,6 +16,8 @@ export async function requireSuperadmin(): Promise<{
     redirect("/login");
   }
 
+  await supabase.rpc("claim_admin_access");
+
   const { data: profile } = await supabase
     .from("profiles")
     .select("*")

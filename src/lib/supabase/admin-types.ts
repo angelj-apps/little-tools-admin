@@ -102,12 +102,3 @@ export type WhitelistedEmail = {
   created_at: string;
 };
 
-export type AdminImage = {
-  id: string;
-  path: string;
-  public_url: string;
-  alt_text: string | null;
-  created_by: string | null;
-  created_at: string;
-  updated_at: string;
-};

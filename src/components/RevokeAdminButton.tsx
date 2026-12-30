@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { deleteImage } from "@/app/actions/crud";
+import { revokeAdminAccess } from "@/app/actions/admin-access";
 
-export function DeleteImageButton({ id, path }: { id: string; path: string }) {
+export function RevokeAdminButton({ email }: { email: string }) {
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
 
@@ -14,17 +14,16 @@ export function DeleteImageButton({ id, path }: { id: string; path: string }) {
         className="admin-btn admin-btn-danger"
         disabled={pending}
         onClick={() => {
-          if (!window.confirm("Delete this image from storage and the database?")) {
-            return;
-          }
+          if (!window.confirm(`Remove admin access for ${email}?`)) return;
           setError("");
           start(async () => {
-            const result = await deleteImage(id, path);
+            const result = await revokeAdminAccess(email);
             if (result?.error) setError(result.error);
+            else window.location.reload();
           });
         }}
       >
-        {pending ? "Deleting…" : "Delete"}
+        {pending ? "Removing…" : "Revoke"}
       </button>
       {error ? <p className="form-error">{error}</p> : null}
     </div>

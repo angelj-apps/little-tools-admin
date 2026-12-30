@@ -20,7 +20,10 @@ export default async function UsersPage() {
       <div className="hero-line">
         <div>
           <h1>Users</h1>
-          <p>Read-only directory of learner profiles from the shared database.</p>
+          <p>
+            Learner profiles from the shared database. Grant portal access on
+            the Admins page.
+          </p>
         </div>
         <span className="pill">{profiles.length} profiles</span>
       </div>

@@ -50,6 +50,19 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (isPublicPath(pathname)) {
+    if (user && (pathname === "/login" || pathname === "/unauthorized")) {
+      await supabase.rpc("claim_admin_access");
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("is_superadmin")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (profile?.is_superadmin) {
+        const home = request.nextUrl.clone();
+        home.pathname = "/";
+        return NextResponse.redirect(home);
+      }
+    }
     if (user && pathname === "/login") {
       const home = request.nextUrl.clone();
       home.pathname = "/";
@@ -64,6 +77,8 @@ export async function updateSession(request: NextRequest) {
     loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
+
+  await supabase.rpc("claim_admin_access");
 
   const { data: profile } = await supabase
     .from("profiles")

@@ -21,8 +21,8 @@ export default async function UnauthorizedPage() {
             : "You need a superadmin profile to use this admin area."}
         </p>
         <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
-          Bootstrap yourself in the Supabase SQL editor after signing in once —
-          see the README.
+          Ask a current superadmin to grant this email on the Admins page, then
+          sign in again.
         </p>
         <div className="form-actions">
           <SignOutButton />

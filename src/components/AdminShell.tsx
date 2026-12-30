@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import { AdminNav } from "@/components/AdminNav";
 
 export function AdminShell({
@@ -5,12 +8,18 @@ export function AdminShell({
   children,
 }: {
   email?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
+  const [collapsed, setCollapsed] = useState(false);
+
   return (
-    <div className="admin-shell">
-      <AdminNav email={email} />
-      {children}
+    <div className={collapsed ? "admin-app is-collapsed" : "admin-app"}>
+      <AdminNav
+        email={email}
+        collapsed={collapsed}
+        onToggle={() => setCollapsed((value) => !value)}
+      />
+      <div className="admin-shell">{children}</div>
     </div>
   );
 }

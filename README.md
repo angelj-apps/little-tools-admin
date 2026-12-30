@@ -18,7 +18,7 @@ Admin control room for Little Tools (`hw1`). **Same Supabase project** as the ma
 | LLM responses | read |
 | Allowed signup domains | CRUD |
 | Whitelisted emails | CRUD |
-| Images (+ upload) | CRUD |
+| Superadmin access by email | grant / revoke |
 
 Every route requires Google login **and** `profiles.is_superadmin = true`.
 
@@ -26,6 +26,7 @@ Every route requires Google login **and** `profiles.is_superadmin = true`.
 
 1. `supabase/admin.sql` — `is_superadmin` + base policies  
 2. `supabase/admin-entities.sql` — new tables + storage bucket `admin-images`
+3. `supabase/admin-access.sql` — grant/revoke superadmin by email from the Admins page
 
 Promote yourself:
 
